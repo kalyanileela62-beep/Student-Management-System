@@ -1,0 +1,76 @@
+{% extends 'studentapp/base.html' %}
+
+{% block title %}All students{% endblock %}
+
+{% block content %}
+<header class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="eyebrow mb-2">STUDENT DIRECTORY</p>
+        <h1 class="display-6 fw-bold mb-1">Student records</h1>
+        <p class="text-secondary mb-0">Manage student information in one place.</p>
+    </div>
+    <span class="record-count">{{ students|length }} record{{ students|length|pluralize }}</span>
+</header>
+
+<section class="panel">
+    <form method="get" class="row g-2 mb-4" role="search">
+        <div class="col">
+            <label class="visually-hidden" for="student-search">Search by name or roll number</label>
+            <input id="student-search" class="form-control form-control-lg" type="search" name="q"
+                   value="{{ query }}" placeholder="Search by name or roll number">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary btn-lg" type="submit">Search</button>
+            {% if query %}
+                <a class="btn btn-outline-secondary btn-lg" href="{% url 'studentapp:student_list' %}">Clear</a>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if students %}
+        <div class="table-responsive">
+            <table class="table align-middle directory-table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Student</th>
+                        <th scope="col">Roll number</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Contact</th>
+                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>
+                                <a class="student-link fw-semibold" href="{% url 'studentapp:student_detail' student.pk %}">
+                                    {{ student.name }}
+                                </a>
+                                <div class="small text-secondary">{{ student.email }}</div>
+                            </td>
+                            <td><span class="roll-badge">{{ student.roll_number }}</span></td>
+                            <td>{{ student.department }}</td>
+                            <td>{{ student.phone_number }}</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" href="{% url 'studentapp:student_update' student.pk %}">Edit</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="{% url 'studentapp:student_detail' student.pk %}">View</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state text-center py-5">
+            <div class="empty-icon" aria-hidden="true">◎</div>
+            <h2 class="h5 fw-bold">{% if query %}No matching students{% else %}No students yet{% endif %}</h2>
+            <p class="text-secondary">
+                {% if query %}Try a different name or roll number.{% else %}Register the first student to get started.{% endif %}
+            </p>
+            {% if not query %}
+                <a class="btn btn-primary" href="{% url 'studentapp:student_create' %}">Register a student</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

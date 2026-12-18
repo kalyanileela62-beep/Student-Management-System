@@ -1,0 +1,33 @@
+{% extends 'studentapp/base.html' %}
+
+{% block title %}{{ student.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <a class="back-link" href="{% url 'studentapp:student_list' %}">&larr; All students</a>
+        <section class="panel mt-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                    <p class="eyebrow mb-2">STUDENT PROFILE</p>
+                    <h1 class="display-6 fw-bold mb-2">{{ student.name }}</h1>
+                    <span class="roll-badge">{{ student.roll_number }}</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-primary" href="{% url 'studentapp:student_update' student.pk %}">Edit details</a>
+                    <a class="btn btn-outline-danger" href="{% url 'studentapp:student_delete' student.pk %}">Delete</a>
+                </div>
+            </div>
+            <hr class="my-4">
+            <dl class="row detail-list mb-0">
+                <dt class="col-sm-4">Email</dt>
+                <dd class="col-sm-8"><a href="mailto:{{ student.email }}">{{ student.email }}</a></dd>
+                <dt class="col-sm-4">Phone number</dt>
+                <dd class="col-sm-8">{{ student.phone_number }}</dd>
+                <dt class="col-sm-4">Department</dt>
+                <dd class="col-sm-8">{{ student.department }}</dd>
+            </dl>
+        </section>
+    </div>
+</div>
+{% endblock %}

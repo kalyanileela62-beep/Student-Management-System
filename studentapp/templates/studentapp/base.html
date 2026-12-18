@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+
+    <h2>Student Record Management System</h2>
+
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}</p>
+        <a href="{% url 'studentapp:logout' %}">Logout</a>
+    {% endif %}
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

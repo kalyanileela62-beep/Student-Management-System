@@ -1,0 +1,153 @@
+:root {
+    --ink: #18243a;
+    --muted: #64748b;
+    --accent: #4f46e5;
+    --line: #e8edf5;
+    --surface: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    background: #f5f7fb;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.site-nav {
+    background: linear-gradient(110deg, #172554, #3730a3);
+    box-shadow: 0 4px 18px rgb(23 37 84 / 12%);
+}
+
+.brand-mark {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    margin-right: .4rem;
+    place-items: center;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 18%);
+}
+
+.page-heading {
+    color: var(--ink);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.record-count,
+.roll-badge {
+    display: inline-block;
+    padding: .4rem .7rem;
+    border: 1px solid #e0e7ff;
+    border-radius: 999px;
+    color: #3730a3;
+    background: #eef2ff;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.panel {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 12px 35px rgb(31 41 55 / 5%);
+}
+
+.btn-primary {
+    border-color: var(--accent);
+    background-color: var(--accent);
+}
+
+.btn-primary:hover {
+    border-color: #3730a3;
+    background-color: #3730a3;
+}
+
+.form-control {
+    border-color: #dce3ee;
+}
+
+.form-control:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 .2rem rgb(79 70 229 / 12%);
+}
+
+.directory-table thead th {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    border-bottom-color: var(--line);
+    color: var(--muted);
+    font-size: .75rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.directory-table tbody td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-bottom-color: #f0f3f8;
+}
+
+.directory-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.student-link,
+.detail-list a,
+.back-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.student-link:hover,
+.detail-list a:hover,
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    border: 1px dashed #dbe2ef;
+    border-radius: 14px;
+    background: #fbfcff;
+}
+
+.empty-icon {
+    color: #818cf8;
+    font-size: 2rem;
+}
+
+.back-link {
+    font-weight: 600;
+}
+
+.detail-list dt {
+    color: var(--muted);
+}
+
+.detail-list dd {
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+}
+
+.detail-list dd:last-child {
+    margin-bottom: 0;
+}
+
+.delete-icon {
+    display: inline-grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 50%;
+    color: #b91c1c;
+    background: #fef2f2;
+    font-size: 1.5rem;
+    font-weight: 800;
+}

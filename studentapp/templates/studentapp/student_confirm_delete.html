@@ -1,0 +1,23 @@
+{% extends 'studentapp/base.html' %}
+
+{% block title %}Delete {{ student.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <section class="panel text-center py-5">
+            <div class="delete-icon mb-3" aria-hidden="true">!</div>
+            <p class="eyebrow mb-2">CONFIRM DELETION</p>
+            <h1 class="h2 fw-bold">Delete this student?</h1>
+            <p class="text-secondary mb-4">
+                This will permanently remove <strong>{{ student.name }}</strong> ({{ student.roll_number }}).
+            </p>
+            <form method="post" class="d-flex justify-content-center gap-2">
+                {% csrf_token %}
+                <a class="btn btn-outline-secondary" href="{% url 'studentapp:student_detail' student.pk %}">Cancel</a>
+                <button class="btn btn-danger" type="submit">Delete student</button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}
